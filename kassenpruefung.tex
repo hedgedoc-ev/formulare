@@ -1,0 +1,92 @@
+\documentclass[german,12pt,a4paper]{report}
+\usepackage[document]{ragged2e}
+%\nonstopmode
+%\usepackage[utf-8]{inputenc}
+%\usepackage{paralist} % paragraph spacing
+\usepackage[yyyymmdd]{datetime}
+\usepackage{tabularx}
+\usepackage{ifthen}
+
+\pagenumbering{gobble}
+\newboolean{kontoauszug}
+\newboolean{mitgliedsbeitraege}
+\newboolean{rechnungen}
+\newboolean{sonstigeausgaben}
+\newboolean{keinerueckfragen}
+
+%%%
+%
+% Variables for the Template  - PLEASE FILL BELOW!
+%
+%%%
+
+\def\verein{HedgeDoc e.V.}
+\def\pruefer{Max Mustermann}
+\def\pruefdatum{\today}
+\def\pruefzeit{\currenttime}
+\def\pruefort{Private Wohnräume des Kassenprüfers}
+\def\pruefstadt{Neustadt}
+\def\geschaeftsjahr{2026}
+\def\anwesende{Max Mustermann, Erika Mustermann}
+
+% Prüfungsliste
+
+% Der Kontoauszug konnte eingesehen werden
+\setboolean{kontoauszug}{false}
+% Die Anzahl der eingezogenen Mitgliedbeiträgen stimmt mit der Anzahl der Mitglieder überein
+% Alle Beiträge entsprechen der Beitragsordnung
+\setboolean{mitgliedsbeitraege}{false}
+% Für alle Ausgaben liegen Rechnungen vor
+\setboolean{rechnungen}{false}
+% Für alle verbleibenden Ausgaben handelt es sich um erwartbare Ausgaben aus bestehenden Verträgen (Kontoführungsgebüren, Überweisungsgebühren, …)
+\setboolean{sonstigeausgaben}{false}
+% Es gibt keine weiteren Rückfragen an den Vorstand durch den Kassenprüfer
+\setboolean{keinerueckfragen}{false}
+
+
+%%%
+%
+% Document rendering logic
+%
+%%%
+
+\title{Kassenprüfung HedgeDoc e.V. - Jahr \geschaeftsjahr}
+
+\begin{document}
+\hrule
+\vspace{.4cm}
+\textbf {\large Protokoll der Rechnungsprüfung für das Jahr \geschaeftsjahr}\\
+\vspace{.4cm}
+\textbf{Name des Vereins:}\ \verein\\
+\textbf{Name des Kassenprüfers:}\ \pruefer\\
+\textbf{Datum und Uhrzeit:} \pruefdatum\ \pruefzeit\\
+\textbf{Ort:} \pruefort,\ \pruefstadt\\
+\textbf{Anwesende:} \anwesende\\
+\hrule
+\vspace{.4cm}
+
+\ifthenelse{\boolean{kontoauszug} \and \boolean{rechnungen}}{
+Der Vereinsvorstand hat mir die notwendigen Unterlagen digital zur Verfügung gestellt.
+Ich konnte Einblick in Kontoführung und zugehörige Rechnungen nehmen.
+Die Prüfung erstreckt sich auf das Kalenderjahr \geschaeftsjahr.
+}{}
+
+\ifthenelse{\boolean{kontoauszug} \and \boolean{rechnungen} \and \boolean{sonstigeausgaben} \and \boolean{mitgliedsbeitraege}}{
+Die Auszüge aus dem Onlinebanking sind lückenlos und stimmen mit den Rechnungen bzw. weiteren erwartbaren beleglosen Buchungen (z.B. Mitgliedsbeiträge) überein.
+Für sämtliche Ausgaben sind passende Rechnungen vorhanden, die dem Vereinszweck entsprechen.
+}{}
+
+\ifthenelse{\boolean{keinerueckfragen}}{
+Aus der Prüfung des Finanzberichts resultierten keine weiteren Rückfragen.
+}{}
+\ifthenelse{\boolean{kontoauszug} \and \boolean{rechnungen} \and \boolean{sonstigeausgaben} \and \boolean{mitgliedsbeitraege} \and \boolean{keinerueckfragen}}{
+Der Rechnungsprüfer empfiehlt daher die Entlastung des Vorstandes.
+}{}
+\vspace{5cm}
+
+\hrulefill \hfill \hfill
+
+\pruefer
+
+\pruefstadt, den \pruefdatum
+\end{document}
